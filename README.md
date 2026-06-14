@@ -82,11 +82,18 @@ clamped to 0–100.
 
 ## Switching to real hardware (Raspberry Pi + HX711)
 
-1. Wire a load cell to an HX711 amplifier and the HX711 to the Pi's GPIO.
+Full wiring, bill of materials, assembly, calibration, and run-on-boot
+instructions are in **[HARDWARE.md](HARDWARE.md)**. The short version:
+
+1. Wire a load cell → HX711 amplifier → the Pi's GPIO (one HX711 per slot).
 2. On the Pi: `pip install -r requirements-hardware.txt`
-3. Calibrate to get `reference_unit` (grams per raw count) and `offset` (raw
-   reading at zero load).
-4. In `config.yaml`, change that slot's `sensor` block to:
+3. Calibrate each channel to get its `reference_unit` and `offset`:
+   ```bash
+   python -m grocery_monitor.calibrate --dout 5 --sck 6 --measure-container
+   ```
+   It prints a ready-to-paste config snippet.
+4. In `config.yaml`, change that slot's `sensor` block to `type: "hx711"` with
+   the calibrated values:
    ```yaml
    sensor:
      type: "hx711"
