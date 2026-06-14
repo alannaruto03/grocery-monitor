@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grocery Monitor</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+  <header>
+    <h1>🛒 Grocery Monitor</h1>
+    <div class="controls">
+      <label for="range">History:</label>
+      <select id="range">
+        <option value="6">6 hours</option>
+        <option value="24" selected>24 hours</option>
+        <option value="168">7 days</option>
+      </select>
+      <span id="status" class="status"></span>
+    </div>
+  </header>
+
+  <main id="slots" class="grid"></main>
+
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>

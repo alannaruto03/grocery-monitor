@@ -1,0 +1,6 @@
+# Install on the Raspberry Pi only, after wiring a real load cell + HX711:
+#   pip install -r requirements-hardware.txt
+# Then change a slot's sensor.type to "hx711" in config.yaml.
+
+hx711>=1.1.2.3
+RPi.GPIO>=0.7; platform_machine == "armv7l" or platform_machine == "aarch64"

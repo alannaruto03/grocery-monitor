@@ -1,0 +1,82 @@
+# Grocery Monitor configuration.
+# Copy to config.yaml and edit. config.yaml is gitignored.
+
+database:
+  path: "grocery.db"
+  history_retention_days: 30   # readings older than this are pruned; 0 = keep forever
+
+polling:
+  interval_seconds: 5          # use 60+ on real hardware to save wear/power
+
+alerts:
+  enabled: true
+  dry_run: true                # true = log instead of sending email (start here!)
+  cooldown_minutes: 360        # at most one reminder per 6h while a slot stays low
+  recovery_hysteresis_pct: 5   # must rise this far above threshold to re-arm alerts
+  email:
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    use_starttls: true
+    username: "you@example.com"
+    from_addr: "you@example.com"
+    to_addrs:
+      - "you@example.com"
+    # Password comes from the SMTP_PASSWORD environment variable (see .env.example).
+
+web:
+  host: "0.0.0.0"
+  port: 8000
+
+slots:
+  - id: "coffee"
+    name: "Coffee Beans"
+    unit: "cups"
+    empty_grams: 250.0         # weight of the empty jar (tare)
+    full_grams: 1250.0         # weight when freshly filled
+    full_quantity: 80          # optional: ~80 cups when full
+    low_threshold_pct: 20
+    sensor:
+      type: "simulated"
+      deplete_grams_per_hour: 40
+      noise_grams: 3
+      start_fraction: 1.0      # start full
+      restock_on_empty: true   # auto-refill so you can watch alerts re-fire
+
+  - id: "rice"
+    name: "White Rice"
+    unit: "g"
+    empty_grams: 180.0
+    full_grams: 2180.0
+    low_threshold_pct: 15
+    sensor:
+      type: "simulated"
+      deplete_grams_per_hour: 120
+      noise_grams: 5
+      restock_on_empty: true
+
+  - id: "dogfood"
+    name: "Dog Food"
+    unit: "servings"
+    empty_grams: 500.0
+    full_grams: 8500.0
+    full_quantity: 40
+    low_threshold_pct: 25
+    sensor:
+      type: "simulated"
+      deplete_grams_per_hour: 200
+      noise_grams: 10
+      restock_on_empty: true
+
+  # --- Real hardware example (uncomment after installing requirements-hardware.txt) ---
+  # - id: "flour"
+  #   name: "Flour"
+  #   unit: "g"
+  #   empty_grams: 300.0
+  #   full_grams: 2300.0
+  #   low_threshold_pct: 20
+  #   sensor:
+  #     type: "hx711"
+  #     dout_pin: 5
+  #     sck_pin: 6
+  #     reference_unit: 412.5   # from your calibration
+  #     offset: 8400000         # raw zero offset from your calibration
